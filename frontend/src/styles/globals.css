@@ -1,0 +1,330 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #F1F4F8;
+    color: #1E293B;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* Enterprise typography hierarchy */
+  h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1E293B;
+    letter-spacing: -0.015em;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1E293B;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #1E293B;
+  }
+}
+
+/* Enterprise ERP Card / Panel Styles */
+.erp-card {
+  background-color: #FFFFFF;
+  border: 1px solid #DCE3EA;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+.erp-card-header {
+  padding: 10px 14px;
+  border-bottom: 1px solid #DCE3EA;
+  background-color: #FAFCFE;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.erp-card-body {
+  padding: 14px;
+}
+
+/* Enterprise Form Controls */
+.erp-input {
+  height: 32px;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 3px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: #1E293B;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.erp-input:focus {
+  outline: none;
+  border-color: #174A7E;
+  box-shadow: 0 0 0 2px rgba(23, 74, 126, 0.15);
+}
+
+.erp-input:disabled {
+  background-color: #F8FAFC;
+  color: #94A3B8;
+  cursor: not-allowed;
+  border-color: #E2E8F0;
+}
+
+.erp-select {
+  height: 32px;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 3px;
+  padding: 0 28px 0 10px;
+  font-size: 12px;
+  color: #1E293B;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748B'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 14px;
+  appearance: none;
+}
+
+.erp-select:focus {
+  outline: none;
+  border-color: #174A7E;
+  box-shadow: 0 0 0 2px rgba(23, 74, 126, 0.15);
+}
+
+.erp-textarea {
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 3px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #1E293B;
+  transition: border-color 0.15s ease;
+}
+
+.erp-textarea:focus {
+  outline: none;
+  border-color: #174A7E;
+  box-shadow: 0 0 0 2px rgba(23, 74, 126, 0.15);
+}
+
+.erp-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+
+/* Enterprise Buttons */
+.erp-btn-primary {
+  height: 32px;
+  padding: 0 14px;
+  background-color: #174A7E;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 3px;
+  border: 1px solid #12385D;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.erp-btn-primary:hover:not(:disabled) {
+  background-color: #12385D;
+}
+
+.erp-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.erp-btn-secondary {
+  height: 32px;
+  padding: 0 12px;
+  background-color: #FFFFFF;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 3px;
+  border: 1px solid #CBD5E1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.erp-btn-secondary:hover:not(:disabled) {
+  background-color: #F8FAFC;
+  border-color: #94A3B8;
+  color: #0F172A;
+}
+
+.erp-btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.erp-btn-teal {
+  height: 32px;
+  padding: 0 12px;
+  background-color: #0F766E;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 3px;
+  border: 1px solid #0D5D57;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.erp-btn-teal:hover:not(:disabled) {
+  background-color: #0D5D57;
+}
+
+.erp-btn-icon {
+  width: 32px;
+  height: 32px;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.erp-btn-icon:hover {
+  background-color: #F8FAFC;
+  color: #174A7E;
+  border-color: #94A3B8;
+}
+
+/* Dense ERP Data Table Styles */
+.erp-table-container {
+  border: 1px solid #DCE3EA;
+  border-radius: 3px;
+  background-color: #FFFFFF;
+  overflow: hidden;
+}
+
+.erp-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+  text-align: left;
+}
+
+.erp-table th {
+  background-color: #F8FAFC;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 8px 12px;
+  border-bottom: 1px solid #DCE3EA;
+  border-right: 1px solid #EDF2F7;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.erp-table th:last-child {
+  border-right: none;
+}
+
+.erp-table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid #EDF2F7;
+  border-right: 1px solid #F1F5F9;
+  color: #1E293B;
+  vertical-align: middle;
+}
+
+.erp-table td:last-child {
+  border-right: none;
+}
+
+.erp-table tbody tr {
+  transition: background-color 0.1s ease;
+}
+
+.erp-table tbody tr:hover {
+  background-color: #F0F6FC;
+}
+
+.erp-table tbody tr.selected {
+  background-color: #E1EDF8;
+}
+
+.erp-table-dense td {
+  padding: 5px 10px;
+}
+
+.erp-table-dense th {
+  padding: 6px 10px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F4F8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Charts Recharts ERP Tooltips */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #FFFFFF !important;
+  border: 1px solid #DCE3EA !important;
+  border-radius: 4px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+  color: #1E293B !important;
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #E2E8F0 !important;
+}
+
+.recharts-xAxis .recharts-cartesian-axis-tick-value,
+.recharts-yAxis .recharts-cartesian-axis-tick-value {
+  fill: #64748B !important;
+  font-size: 11px !important;
+}
