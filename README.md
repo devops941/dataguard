@@ -124,28 +124,15 @@ cd backend
 # 2. Create virtual environment (skip if backend/venv already exists)
 python -m venv venv
 
-# 3. Activate the virtual environment
-# PowerShell:
-.\venv\Scripts\Activate.ps1
-# Command Prompt (cmd):
-.\venv\Scripts\activate.bat
+# 3. Install Python dependencies (works even if pip.exe is blocked by Windows Application Control)
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
 
-# 4. Install Python dependencies
-pip install -r requirements.txt
+# 4. (Optional) Seed default admin users
+.\venv\Scripts\python.exe seed_users.py
 
-# 5. (Optional) Seed default admin users
-python seed_users.py
-
-# 6. Start the FastAPI server
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+# 5. Start the FastAPI server
+.\venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
-
-> [!TIP]
-> **Windows Application Control Note:** If `pip.exe` or `uvicorn.exe` is blocked by an Application Control policy, invoke them via `python.exe -m` instead:
-> ```powershell
-> .\venv\Scripts\python.exe -m pip install -r requirements.txt
-> .\venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-> ```
 
 - **Backend API:** `http://127.0.0.1:8000`
 - **Swagger UI:** `http://127.0.0.1:8000/docs`

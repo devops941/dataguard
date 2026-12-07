@@ -15,6 +15,7 @@ Usage:
 import argparse
 import os
 import shutil
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -165,7 +166,31 @@ def main() -> int:
                 result = db[col_name].delete_many({})
                 print(f"  ✓ {col_name}: {result.deleted_count} document(s) deleted")
 
-        print("\n[2/2] Clearing local storage...")
+        print("\n[2/3] Clearing local SQLite fallback (if present)...")
+        sqlite_path = BACKEND_DIR / "dataguard.db"
+        if sqlite_path.exists():
+            conn = sqlite3.connect(str(sqlite_path))
+            try:
+                cur = conn.cursor()
+                cur.execute("SELECT name FROM sqlite_master WHERE type='table'")
+                tables = {row[0] for row in cur.fetchall()}
+                for col_name in target_collections:
+                    if col_name in tables:
+                        cur.execute(f"SELECT COUNT(*) FROM \"{col_name}\"")
+                        cnt = cur.fetchone()[0]
+                        if args.dry_run:
+                            print(f"  [dry-run] sqlite:{col_name}: {cnt} row(s) would be deleted")
+                        else:
+                            cur.execute(f"DELETE FROM \"{col_name}\"")
+                            print(f"  ✓ sqlite:{col_name}: {cnt} row(s) deleted")
+                if not args.dry_run:
+                    conn.commit()
+            finally:
+                conn.close()
+        else:
+            print(f"  • SQLite fallback file not found: {sqlite_path}")
+
+        print("\n[3/3] Clearing local storage...")
         clear_storage(storage_dir, dry_run=args.dry_run)
 
         print("\n" + "=" * 60)
